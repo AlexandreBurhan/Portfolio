@@ -39,10 +39,10 @@ export default async function ProjectPage({ params }) {
   const index = sortedProjects.findIndex((p) => p.slug === slug);
   const prev = sortedProjects[index - 1];
   const next = sortedProjects[index + 1];
-  const { demo, code } = project.links || {};
+  const { demo, code, demoLabel } = project.links || {};
 
   return (
-    <article>
+    <article className="wrap case">
       <Link className="back" href="/#work">
         All work
       </Link>
@@ -58,7 +58,7 @@ export default async function ProjectPage({ params }) {
           <div className="project-links">
             {demo && (
               <a className="button" href={demo}>
-                View demo
+                {demoLabel || 'View demo'}
               </a>
             )}
             {code && (
@@ -104,8 +104,6 @@ export default async function ProjectPage({ params }) {
       </aside>
 
       <Figure figure={project.cover} />
-
-
 
       {groupSections(project.sections).map((group, g) =>
         // The first two groups stay open on phones; the rest fold under their heading.
