@@ -7,6 +7,9 @@
 // hostnames, internal URLs or UUIDs; skill groups are "Aggregate A", "B"...
 //
 // Section types: prose | list | table | code | quote | figure
+// band: "night" | "lilac" | "white" | "plum" gives a project its own
+// full-width band on the home page. Without it, the project is a tile.
+//
 // - body: paragraphs rendered before the block
 // - note: paragraphs rendered after the block
 // Inline markup in strings: **bold**, *italic*, `code`.
@@ -14,31 +17,318 @@
 // Figures: { src, alt, caption } for an image, { video, poster, alt, caption }
 // for a screen recording in /public/videos (mp4 or webm, played on click only),
 // or { diagram, caption }
-// for a built-in diagram ('saturday-timeline' | 'session-count').
+// for a built-in diagram ('saturday-timeline' | 'session-count' |
+// 'agent-flow' | 'slot-flow').
 // narrow: true caps the frame at 640px, for small screenshots that would
 // otherwise be upscaled and blur.
 
 const projects = [
   // ---------------------------------------------------------------------------
   {
+    slug: "agent-os",
+    title: "Agent OS",
+    year: "2026",
+    hero: true,
+    order: 1,
+    band: "night",
+    headline: "A team of AI agents that prepares answers to workforce requests, and never acts without approval.",
+    summary: "Planning, leave, and access requests arrive in chat, often incomplete. I built a multi-agent assistant that reads them, gathers the facts, and prepares an answer. It's in supervised pilot: a person approves every change.",
+    stack: ["Claude", "Gemini", "Make", "BigQuery", "Obsidian"],
+    links: { demo: "", code: "" },
+    cover: {
+      src: "/images/agent-os-home.jpg",
+      width: 2000,
+      height: 1250,
+      alt: "The Agent OS console on demo data: six figures at a glance, then a list of open requests with their status, over a night photo of a city.",
+      caption: "The console home on demo data. Every name and figure in it is made up.",
+    },
+    impact: [
+      "Split the work between a lead agent, which checks everything, and worker agents, which sort, summarise, and draft",
+      "Blocked unauthorised changes with technical locks, so safety doesn't depend on the prompt alone",
+      "Kept a person on **every** decision, in a supervised pilot",
+    ],
+    sections: [
+      {
+        heading: "The problem",
+        type: "prose",
+        body: [
+          "Workforce requests come in through chat: a schedule to change, a day off, an access that doesn't work. Many are incomplete. Each one means opening several tools and checking a set of rules before anyone can answer.",
+          "The slow part is rarely the decision. It's everything needed to reach it.",
+        ],
+      },
+      {
+        heading: "How it works",
+        type: "list",
+        items: [
+          "**A lead agent.** Claude reads the request, splits the work, and checks what comes back.",
+          "**Worker agents.** Gemini handles sorting, summaries, and first drafts.",
+          "**Written rules.** Agents work from documented procedures kept in Obsidian, not from memory.",
+          "**One console.** Requests, tasks, agent settings, and knowledge sit in a single web page.",
+          "**A lesson after each request.** What was decided, and why, is written down for the next one.",
+        ],
+      },
+      {
+        type: "figure",
+        figure: {
+          src: "/images/agent-os-org.jpg",
+          width: 2000,
+          height: 1389,
+          alt: "The agents page of the console: a person at the top, a lead agent, a helper, and nine worker agents in five groups, each with its running times.",
+          caption: "Who does what, and when. A person sits at the top.",
+        },
+      },
+      {
+        type: "figure",
+        figure: {
+          diagram: "agent-flow",
+          caption: "From request to action. Nothing below the approval step happens without a person.",
+        },
+      },
+      {
+        heading: "What keeps it safe",
+        type: "table",
+        columns: ["Risk", "Control"],
+        rows: [
+          ["An agent changes something by mistake", "Agents read and propose. A person approves before any change."],
+          ["An agent ignores its instructions", "Scripts block write actions that aren't allowed, whatever the prompt says."],
+          ["An agent sounds sure and is wrong", "What it says stays \"not verified\" until there is evidence. Contrary evidence always wins."],
+          ["Too much data leaves its source", "Workers receive only what the task needs, with names replaced where possible."],
+        ],
+      },
+      {
+        heading: "What the agents know",
+        type: "prose",
+        body: [
+          "Procedures, rules, tools, and past lessons are notes that link to each other. The console draws them as a map, so I can see what the agents rely on and what is missing.",
+        ],
+      },
+      {
+        type: "figure",
+        figure: {
+          src: "/images/agent-os-brain.jpg",
+          width: 2000,
+          height: 1389,
+          alt: "The Brain page: a map of linked notes around one centre, grouped into lessons, results, procedures, tools, roles, rules and open cases.",
+          caption: "The knowledge map, on demo data. Click a point to read the note.",
+        },
+      },
+      {
+        heading: "What I learned",
+        type: "prose",
+        body: [
+          "Sorting a request is much easier for a model than deciding what to do next. That next step still needs a person, so the assistant is designed around the approval, not around replacing it.",
+          "Showing failures matters as much as showing results. A tool that only reports its successes can't be trusted by the people who use it.",
+        ],
+      },
+      {
+        heading: "Where it stands",
+        type: "prose",
+        body: [
+          "Supervised pilot. I built it at work with the help of Claude Code, so the code and the data stay private, and the screens here are the real console filled with made-up data.",
+        ],
+      },
+    ],
+  },
+  // ---------------------------------------------------------------------------
+  {
+    slug: "slot-generator",
+    title: "Slot Generator",
+    year: "2026",
+    hero: true,
+    order: 2,
+    band: "lilac",
+    headline: "Appointment slots opened from data, half-hour by half-hour, then read back to prove they were saved.",
+    summary: "Slots were opened by feel each week. Too many, and customers wait for a call that comes late. Too few, and agents sit idle. This tool recommends a limit for each half-hour and sends it to the booking system.",
+    stack: ["BigQuery", "Google Sheets", "Make", "REST API"],
+    links: { demo: "", code: "" },
+    cover: {
+      src: "/images/slot-generator.png",
+      width: 2400,
+      height: 2580,
+      alt: "The slot generator: a week as a grid of half-hours, with limits to lower in orange, limits to raise in green, and a button to send the ticked ones.",
+      caption: "The weekly screen, redrawn in English with made-up numbers. Only ticked slots are sent, after a confirmation.",
+    },
+    impact: [
+      "Combined staffing, leave, training, and bookings into one recommended limit per half-hour",
+      "Sent approved limits to the booking system through Make and a REST API",
+      "Read the saved values back after each import, because a success message isn't proof",
+    ],
+    sections: [
+      {
+        heading: "The problem",
+        type: "prose",
+        body: [
+          "I manage appointment slot opening for the French market. Every number needed to size those slots already existed, but in different places: who is working, who is on leave, who is in training, and what customers have already booked.",
+          "Without putting them together, the number of slots was a guess.",
+        ],
+      },
+      {
+        heading: "How it works",
+        type: "list",
+        items: [
+          "**Collect.** Staffing, leave, training, and existing bookings, from BigQuery and Google Sheets.",
+          "**Recommend.** Compare capacity with bookings and suggest a limit for each half-hour.",
+          "**Send.** Push the approved limits through Make and a REST API.",
+          "**Read back.** Load the saved values again and compare them with what was sent.",
+        ],
+      },
+      {
+        type: "figure",
+        figure: {
+          diagram: "slot-flow",
+          caption: "Four inputs, one limit per half-hour, and a check after every import.",
+        },
+      },
+      {
+        heading: "Why the read-back matters",
+        type: "prose",
+        body: [
+          "An API can answer \"success\" and still save nothing. The import counts as done only when the values read back match the values sent.",
+        ],
+      },
+      {
+        heading: "What it changes",
+        type: "list",
+        items: [
+          "**Reacting the same day.** When absences or an early closure change capacity, slots can be reduced or closed quickly.",
+          "**Matching staffing and demand.** Customers get their call, and agents aren't left waiting for one.",
+        ],
+      },
+      {
+        heading: "Next step",
+        type: "prose",
+        body: ["A forecasting model that sizes slots from expected demand. I'm building it now, and it isn't in use yet."],
+      },
+    ],
+  },
+  // ---------------------------------------------------------------------------
+  {
+    slug: "live-reports",
+    title: "Live Reports in Slack",
+    year: "2026",
+    hero: true,
+    order: 4,
+    band: "white",
+    headline: "Live results posted where the team already talks, with any team in trouble called out.",
+    summary: "To know how the day was going, you had to open several dashboards. These reports bring slots, live KPIs, and absences into Slack every working day, at fixed times.",
+    stack: ["Make", "SQL", "BigQuery", "Slack API"],
+    links: { demo: "", code: "" },
+    cover: {
+      src: "/images/live-kpi-report.png",
+      width: 2000,
+      height: 940,
+      alt: "A Slack message with a table of four teams, their quality of service, callback speed and availability, each with a coloured dot, and one team flagged in alert.",
+      caption: "The live KPI report, redrawn with made-up teams and numbers.",
+    },
+    impact: [
+      "Automated **three** daily reports: booking slots, live KPIs, and absences",
+      "Used fixed rules instead of a language model, so the same numbers always give the same message",
+      "Showed the time of the data in the message, so nobody acts on an old figure",
+    ],
+    sections: [
+      {
+        heading: "The problem",
+        type: "prose",
+        body: [
+          "Live results sat in several dashboards. Someone had to open them, compare them, and tell everyone else. By then the moment to react could be gone.",
+        ],
+      },
+      {
+        heading: "How it works",
+        type: "list",
+        items: [
+          "**Read.** A scheduled Make scenario runs SQL on BigQuery.",
+          "**Judge.** Each figure is compared with its threshold and gets a colour.",
+          "**Post.** The message goes to Slack, with teams in alert named in one line.",
+        ],
+      },
+      {
+        heading: "Why there is no AI in it",
+        type: "prose",
+        body: [
+          "Comparing a number with a threshold doesn't need a language model. A rule is simpler, and never words things differently from one day to the next. I keep AI agents for work that really needs reading.",
+        ],
+      },
+      {
+        heading: "What it changes",
+        type: "prose",
+        body: [
+          "The conversation starts from the same figures for everyone. When a team is short, the right people can be moved the same day.",
+        ],
+      },
+    ],
+  },
+  // ---------------------------------------------------------------------------
+  {
+    slug: "support-rules",
+    title: "Support Rule Engine",
+    year: "2026",
+    hero: true,
+    order: 5,
+    band: "plum",
+    headline: "Rules that say when one team can help another, tested on past days before anyone relied on them.",
+    summary: "When a team is overloaded, the reflex is to borrow people from another one. Done at the wrong time, it creates a second problem. This engine reads both teams and says whether the move makes sense.",
+    stack: ["SQL", "BigQuery"],
+    links: { demo: "", code: "" },
+    cover: {
+      src: "/images/support-rules.png",
+      width: 2000,
+      height: 1280,
+      alt: "Two lines over a working day: Team A runs out of free people in the early afternoon while Team B has plenty. The window from 14:00 to 16:00 is highlighted, with a yes for that time and a no before and after.",
+      caption: "An illustration with made-up numbers. The answer is yes only when one team is short and the other has margin.",
+    },
+    impact: [
+      "Wrote the decision as SQL rules, so everyone gets the same answer from the same numbers",
+      "Tested the rules on past data before using them",
+      "Left the final decision with the people who run the teams",
+    ],
+    sections: [
+      {
+        heading: "The problem",
+        type: "prose",
+        body: [
+          "Moving people between teams is a fast way to absorb a peak. It is also easy to get wrong: the team that lends can be short an hour later, and the decision often rests on a feeling.",
+        ],
+      },
+      {
+        heading: "How it works",
+        type: "list",
+        items: [
+          "**Look at both sides.** Is one team really short, and does the other really have margin?",
+          "**Answer yes or no.** With a number of people and an end time.",
+          "**Leave the choice.** The engine suggests. The people who run the teams decide.",
+        ],
+      },
+      {
+        heading: "Testing on past days",
+        type: "prose",
+        body: [
+          "A rule that sounds right can still give bad advice. I replayed the rules on past data and looked at what they would have said.",
+        ],
+      },
+    ],
+  },
+  // ---------------------------------------------------------------------------
+  {
     slug: "bpo-performance-console",
     title: "Partner Performance Console",
     year: "2026",
     hero: true,
-    order: 1,
+    order: 8,
     headline: "A partner performance console, rebuilt from the SQL up, that exposed a pipeline frozen for eight months.",
     summary: "My weekly reviews with outsourced partners ran on a generic dashboard that couldn't show who kept missing target. So I rebuilt the chain myself: the SQL extraction, a data layer made for this review, and a small web app on top.",
     stack: ["SQL", "BigQuery", "Apps Script", "JavaScript"],
     links: {
       demo: "https://alexandreburhan.github.io/bpo-aux-console/",
       code: "https://github.com/AlexandreBurhan/bpo-aux-console",
+      demoLabel: "View the first version",
     },
     cover: {
-      src: "/images/bpo-console.png",
-      width: 1163,
-      height: 795,
-      alt: "Demo of the BPO Performance Console on synthetic data: five KPI cards with targets and trend lines, a ranking of agents off target, a multi-KPI profile, and a repeat-offenders table with weekly streak bars.",
-      caption: "The console on synthetic demo data. Every name and figure in it is made up.",
+      src: "/images/partner-console.png",
+      width: 2000,
+      height: 1613,
+      alt: "Weekly view of the partner console: five indicator cards against target, four follow-up figures, a meeting copilot with the points to raise, and a panel for IT incidents.",
+      caption: "The weekly view, redrawn in English with made-up numbers, targets and agents.",
     },
     impact: [
       "Found a source pipeline that had silently stopped updating **8 months** earlier",
@@ -68,6 +358,7 @@ const projects = [
         body: [
           "I started with the SQL. The extraction queries on BigQuery are mine, written at one grain: site × agent × week × KPI. Picking that grain was the decision that mattered most, because streak detection and crossing several KPIs both depend on it. The results land in a Google Sheets data layer I set up for this review, instead of a generic model built for something else.",
           "On top sits a web app in Apps Script and JavaScript. The backend reads three tabs that look nothing alike (a site × week pivot, a long agent × KPI × week table and a free-text meeting log) and turns them into one dataset. The frontend is a single HTML file. No framework, no build step.",
+          "I have since redesigned it completely. The first version showed tables to read. This one opens on the answer: how many indicators are over target, and what to raise first. The public demo and code are still the first version.",
           "There's no server, no database, no deployment pipeline and no credentials to rotate. I was building and maintaining it alone, and every extra dependency would have been mine to carry.",
         ],
       },
@@ -76,39 +367,36 @@ const projects = [
         type: "table",
         columns: ["Block", "The question it answers"],
         rows: [
-          [
-            "KPI cards",
-            "Site result against target, week-on-week change, 10-week trend line, 104-week reference",
-          ],
-          [
-            "Agents off target",
-            "Ranked by relative gap to target, with tenure",
-          ],
-          [
-            "Multi-KPI profiles",
-            "Agents above target on two or more KPIs in the same week, who need individual follow-up",
-          ],
-          [
-            "Repeat offenders",
-            "Consecutive weeks above target per agent and per KPI, which separates an accident from an established problem",
-          ],
-          [
-            "Meeting log",
-            "What I raised, what the partner answered, the action committed, its owner and its status",
-          ],
+          ["Indicator cards", "Is the site over target, by how much, for how many weeks, and how many agents are over?"],
+          ["Follow-up figures", "How many established agents are off target, how many new hires, and did last week's commitments work?"],
+          ["Meeting copilot", "What should I raise first? It gives a briefing, the impact of past commitments, and the minutes"],
+          ["IT incidents", "Is there a technical reason behind the gap?"],
+          ["Agents and commitments", "Who is off target, for how many weeks in a row, and what did we agree?"],
+          ["Monthly review", "What changed over the month, week by week?"],
         ],
         note: [
-          "The meeting log writes straight back into the source spreadsheet, so commitments sit next to the rest of the reporting instead of drifting off into a forgotten document.",
+          "New hires are judged apart from established agents, with a wider limit during their first weeks. A 10-minute timer sits in the header, because the call has to stay short.",
+          "When Gemini takes notes during the call, the commitments and incidents it hears arrive as proposals. Nothing is kept until I validate it.",
         ],
       },
       {
         type: "figure",
         figure: {
-          src: "/images/bpo-meeting-log.png",
-          width: 1155,
-          height: 440,
-          alt: "Meeting log on synthetic data: two weekly entries, each with the analyst comment, the partner response, the action committed and a status.",
-          caption: "The meeting log, where a weekly conversation becomes a commitment someone can check.",
+          src: "/images/partner-console-agents.png",
+          width: 2000,
+          height: 1008,
+          alt: "List of agents off target with the indicators concerned, the number of weeks in a row, the change since last week, last week's commitment with its result, and a button to note a new one.",
+          caption: "Each commitment is checked against the next week's figures. Redrawn with made-up agents and numbers.",
+        },
+      },
+      {
+        type: "figure",
+        figure: {
+          src: "/images/partner-console-month.png",
+          width: 2000,
+          height: 1314,
+          alt: "Monthly view: the points to raise, then a table of the five indicators week by week, with every week over target in red.",
+          caption: "The monthly view, for the steering meeting. Redrawn with made-up numbers.",
         },
       },
       {
@@ -156,7 +444,7 @@ const projects = [
     title: "Callback Slots Automation",
     year: "2026",
     hero: true,
-    order: 3,
+    order: 7,
     headline: "A fragile weekly process automated end to end, and a sensitivity test: one miscounted person costs eight slots.",
     summary: "Every week, Saturday callback slots were opened by hand against a hard deadline, with one person at the start of the chain. I automated it end to end, then found the counting rule that had been quietly closing slots.",
     stack: ["Make", "Google Sheets API", "REST API", "Slack API"],
@@ -314,7 +602,7 @@ const projects = [
     title: "Metrics Dictionary and Assistant",
     year: "2026",
     hero: true,
-    order: 2,
+    order: 6,
     headline: "One agreed definition per metric, and a Slack assistant that only quotes validated ones.",
     summary: "The same metric was being calculated three different ways depending on who ran it. I built a dictionary in Notion where every entry carries a status, then an assistant on top that only ever sees the validated entries.",
     stack: ["Notion", "Make", "Google Gemini", "Slack API"],
@@ -431,22 +719,27 @@ const projects = [
   // ---------------------------------------------------------------------------
   {
     slug: "training-scheduling-engine",
-    title: "Training Scheduling Engine",
+    title: "Training and Coaching Planner",
     year: "2026",
     hero: true,
-    order: 5,
-    headline: "A scheduling engine that keeps training from emptying the phones, and explains every refusal.",
-    summary: "Training requests came in by chat, by email, and in person, and nothing stopped two sessions from taking the same skill group off the phones at once.",
+    order: 3,
+    band: "night",
+    headline: "Training and coaching without emptying the phones: everyone sees which skill group loses people, and when.",
+    summary: "Sessions used to be placed a little at random, with no view of who was leaving the phones. I built the platform that takes the requests, finds the slots, and shows the whole calendar.",
     stack: ["Apps Script", "JavaScript", "Google Sheets", "Calendar API"],
     links: {
       demo: "",
       code: "https://github.com/AlexandreBurhan/planning-formation-wfm",
     },
     cover: {
-      diagram: "session-count",
-      caption: "The mix of participants sets the number of sessions. The requested group size comes second.",
+      src: "/images/training-calendar.png",
+      width: 2000,
+      height: 1532,
+      alt: "Weekly calendar of training and coaching sessions. Each block shows the time, the number of people and how many come from each skill group.",
+      caption: "The calendar, redrawn in English with made-up sessions. Each block says how many people leave, and from which skill group.",
     },
     impact: [
+      "Gave the operation its **first shared view** of who leaves the phones, from which skill group, and when",
       "Brought training requests for **143** people, **15** teams, and **four** sites into one entry point",
       "Capped how many people from one skill group can be away at once (**15%** by default)",
       "Created a new indicator: the lag between a session ending and being declared",
@@ -456,7 +749,7 @@ const projects = [
         heading: "Context",
         type: "prose",
         body: [
-          "Internal training across four sites, for 143 people in fifteen teams and eight skill groups. Each skill group answers its own queue, so pulling too many people from one group at once hurts service.",
+          "Internal training and coaching across four sites, for 143 people in fifteen teams and eight skill groups. Each skill group answers its own queue, so pulling too many people from one group at once hurts service.",
         ],
       },
       {
@@ -465,8 +758,31 @@ const projects = [
         body: [
           "Requests came by chat, by email and in person. There was no single entry point and no format, and every request was handled in its own copy of a spreadsheet.",
           "The costly part was something nobody checked at all, **operational coverage.** Two separate trainings could take the same people from the same skill group at the same time, and nobody noticed before the day. Service level dropped, nobody saw it coming, and nobody could explain it afterwards.",
+          "Sessions were placed a little at random. Too many people from the same skill group could leave the phones together, sometimes in the middle of a volume peak. Calls went unanswered, and in this business an unanswered call is a lost lead, so lost revenue.",
           "Around that, the staff lists were out of date. Each site kept its own copy, and at the switchover the files were still missing two new teams and still listed two that no longer existed. Informal trainings left no record, and some arrangements lived only in two people's heads.",
         ],
+      },
+      {
+        heading: "What changed",
+        type: "table",
+        columns: ["", "Before", "Now"],
+        rows: [
+          ["**Asking**", "Chat, email, or in person", "One form, six questions, and a recap before sending"],
+          ["**Placing**", "By hand, a little at random", "The engine proposes the slots, workforce management confirms"],
+          ["**Seeing**", "No view at all", "One calendar, with the skill groups inside each session"],
+          ["**Spreading**", "Several people from one group could leave together", "A ceiling per skill group, and sessions spread over the week"],
+          ["**Following up**", "No record of informal sessions", "A dashboard of the time each skill group spends in training"],
+        ],
+      },
+      {
+        type: "figure",
+        figure: {
+          src: "/images/training-dashboard.png",
+          width: 2000,
+          height: 1806,
+          alt: "Dashboard: number of sessions and hours over ten weeks, sessions week by week, and the share of working time each skill group spent in training.",
+          caption: "The dashboard shows which skill group gives the most time to training. Redrawn with made-up numbers.",
+        },
       },
       {
         heading: "Two constraints people mix up",
@@ -492,6 +808,13 @@ const projects = [
           "The number of sessions comes from the most represented skill group among the participants.",
           "Seven people in groups of four looks like two sessions. But three of them share a skill group and the rule allows one per session, so the engine plans **three**.",
         ],
+      },
+      {
+        type: "figure",
+        figure: {
+          diagram: "session-count",
+          caption: "The mix of participants sets the number of sessions. The requested group size comes second.",
+        },
       },
       {
         type: "code",
@@ -593,7 +916,7 @@ const projects = [
         type: "prose",
         body: [
           "The engine knows nothing about skills or prerequisites, so requesters pick participants without it knowing whether the training fits them. There's no training history per person, so fairness can't be measured. Rooms aren't booked, and in theory a trainer could land in two sessions at once. Confirmation is all or nothing, so one problem session out of seven sends the whole request back.",
-          "The biggest gap is that ceilings follow headcount rather than forecast workload, so a training can still land on a peak day. Crossing the ceilings with the volume forecast is the change I'd make next.",
+          "The biggest gap is that ceilings follow headcount rather than forecast workload, so a session can still land on a peak day unless workforce management closes those hours. Crossing the ceilings with the volume forecast is the change I'd make next.",
         ],
       },
     ],
@@ -603,8 +926,8 @@ const projects = [
     slug: 'job-search-agent',
     title: 'Job Search Agent',
     year: '2026',
-    hero: true,
-    order: 6,
+    hero: false,
+    order: 9,
     headline:
       'My job search run as a data pipeline: collect, filter, score, then track what comes back.',
     summary:
@@ -699,8 +1022,8 @@ const projects = [
     slug: "formula-1-winners-prediction",
     title: "Formula 1 Winners Prediction",
     year: "2025",
-    hero: true,
-    order: 4,
+    hero: false,
+    order: 10,
     headline: "Predicting Grand Prix winners from pre-race data, tested against the pole-sitter rule.",
     summary: "Eight seasons of race, qualifying, and standings data, features limited to what's known before the lights go out, and five models tested on a season they'd never seen. The one I kept called 12 of the 22 races of 2021. The pole sitter called 11.",
     stack: ["Python", "pandas", "scikit-learn", "CatBoost", "REST API"],
