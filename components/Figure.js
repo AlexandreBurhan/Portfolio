@@ -1,12 +1,16 @@
 import SaturdayTimeline from './diagrams/SaturdayTimeline';
 import { asset } from './asset';
 import SessionCount from './diagrams/SessionCount';
+import AgentFlow from './diagrams/AgentFlow';
+import SlotFlow from './diagrams/SlotFlow';
 import { Inline } from './RichText';
 import ZoomImage from './ZoomImage';
 
 export const DIAGRAMS = {
   'saturday-timeline': SaturdayTimeline,
   'session-count': SessionCount,
+  'agent-flow': AgentFlow,
+  'slot-flow': SlotFlow,
 };
 
 export default function Figure({ figure, className = '' }) {
