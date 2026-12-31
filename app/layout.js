@@ -1,5 +1,7 @@
 import { asset } from '../components/asset';
+import '@fontsource-variable/schibsted-grotesk';
 import './globals.css';
+import './home.css';
 import Link from 'next/link';
 import site from '../content/site';
 import Separated from '../components/Separated';
@@ -23,7 +25,7 @@ export const metadata = {
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#13233a',
+  themeColor: '#1a0f1f',
   viewportFit: 'cover',
 };
 
@@ -43,9 +45,15 @@ export default function RootLayout({ children }) {
         </a>
         <header className="global-nav">
           <nav className="wrap site-nav" aria-label="Main">
+            <Link className="site-name" href="/">
+              {site.name}
+            </Link>
             <ul>
               <li>
                 <Link href="/#work">Work</Link>
+              </li>
+              <li>
+                <Link href="/#experience">Experience</Link>
               </li>
               <li>
                 <Link href="/#what-i-do">What I do</Link>
@@ -68,7 +76,7 @@ export default function RootLayout({ children }) {
           </nav>
         </header>
         <MobileTabBar />
-        <main id="main" className="wrap">
+        <main id="main">
           {children}
         </main>
         <footer className="site-foot">
