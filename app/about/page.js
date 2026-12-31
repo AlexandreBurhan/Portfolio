@@ -7,7 +7,8 @@ export const metadata = { title: 'About', description: site.description };
 
 export default function About() {
   return (
-    <section className="about prose">
+    <section className="wrap case">
+      <div className="about prose">
       <h1>{site.about.heading}</h1>
       <Paragraphs items={site.about.body} />
       {site.cv && (
@@ -32,6 +33,7 @@ export default function About() {
           ]}
         />
       </p>
+      </div>
     </section>
   );
 }
