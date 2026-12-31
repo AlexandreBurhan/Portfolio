@@ -30,8 +30,8 @@ const projects = [
     summary: "My weekly reviews with outsourced partners ran on a generic dashboard that couldn't show who kept missing target. So I rebuilt the chain myself: the SQL extraction, a data layer made for this review, and a small web app on top.",
     stack: ["SQL", "BigQuery", "Apps Script", "JavaScript"],
     links: {
-      demo: "",
-      code: "",
+      demo: "https://alexandreburhan.github.io/bpo-aux-console/",
+      code: "https://github.com/AlexandreBurhan/bpo-aux-console",
     },
     cover: {
       src: "/images/bpo-console.png",
@@ -440,7 +440,7 @@ const projects = [
     stack: ["Apps Script", "JavaScript", "Google Sheets", "Calendar API"],
     links: {
       demo: "",
-      code: "",
+      code: "https://github.com/AlexandreBurhan/planning-formation-wfm",
     },
     cover: {
       diagram: "session-count",
