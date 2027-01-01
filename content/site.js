@@ -57,6 +57,16 @@ const site = {
         ],
       },
       {
+        title: 'Financial Systems Analyst Intern',
+        company: 'Danone',
+        place: 'Paris, France',
+        dates: 'Jan to Jun 2022',
+        points: [
+          'Created a user access request form and process that saves **15 minutes** per request',
+          'Managed access rights, built reports, and helped support a finance application used by **1,200** people worldwide',
+        ],
+      },
+      {
         title: 'Project Manager Intern',
         company: 'Strime',
         place: 'Paris, France',
